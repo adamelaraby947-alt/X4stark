@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز استارك لتوليد أكواد الإعدادات (النسخة المدفوعة) - ببجي موبايل</title>
+    <style>
+        /* CSS Code - Stylings (Same as before for consistency) */
+        @import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap");
+        
+        :root {
+            --neon-red: #ff073a;
+            --neon-blue: #00f0ff;
+            --neon-green: #39ff14;
+            --neon-purple: #bf00ff;
+            --neon-orange: #ff8c00;
+            --bg-dark: #1a1a1a;
+            --card-bg: #222222;
+            --text-light: #e0e0e0;
+            --text-yellow: #f1c40f;
+            --success-green: #27ae60;
+            --warning-orange: #f39c12;
+            --glow-color: var(--neon-blue);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #2c2c2c 100%);
+            color: var(--text-light);
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Splash Screen Style */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 1s ease-out;
+        }
+        
+        .splash-logo {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 5em;
+            font-weight: 900;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+            animation: pulse 1.5s infinite alternate, glow 2s ease-in-out infinite alternate;
+            margin-bottom: 20px;
+        }
+        
+        .splash-message {
+            font-size: 1.5em;
+            color: var(--text-light);
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in 1s forwards;
+            font-weight: 700;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 15px var(--neon-blue);
+            }
+            to {
+                text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 30px var(--neon-blue);
+            }
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Main Content Style */
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            padding: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 2px solid var(--neon-red);
+            box-shadow: 0 0 30px rgba(255, 7, 58, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, var(--neon-red), var(--neon-blue), var(--neon-green), var(--neon-red));
+            background-size: 400% 400%;
+            z-index: -1;
+            filter: blur(10px);
+            animation: neon-border 10s ease infinite;
+            border-radius: 25px;
+        }
+        
+        .header h1 {
+            color: var(--neon-red);
+            font-size: 2.5em;
+            font-weight: 700;
+            text-shadow: 0 0 15px var(--neon-red);
+            animation: neon-text 2s ease-in-out infinite alternate;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .header p {
+            color: var(--text-yellow);
+            font-size: 1.2em;
+            margin-top: 10px;
+            font-weight: 700;
+        }
+        
+        .features-section, .extra-files-section, .scrim-section {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+            margin-bottom: 25px; 
+        }
+
+        .extra-files-section {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 25px rgba(191, 0, 255, 0.3);
+        }
+
+        .scrim-section {
+            border-color: var(--neon-red);
+            box-shadow: 0 0 25px rgba(255, 7, 58, 0.3);
+        }
+        
+        .features-section h2, .extra-files-section h2, .scrim-section h2 {
+            color: var(--text-yellow);
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 2px solid #555;
+            padding-bottom: 15px;
+        }
+
+        .scrim-section h2 {
+            color: var(--neon-red);
+        }
+        
+        .features-grid, .extra-files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .feature-card {
+            background: #333;
+            border: 2px solid #444;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 240, 255, 0.3);
+        }
+        
+        .feature-card.selected {
+            border-color: var(--neon-green);
+            background: rgba(57, 255, 20, 0.1);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+            animation: selected-pulse 1s infinite alternate;
+        }
+        
+        .feature-card.selected::before {
+            content: '✓';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            color: var(--neon-green);
+            font-size: 1.2em;
+            font-weight: bold;
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+
+        /* New grid for 20 features */
+        .full-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Increased min-width for better display */
+            gap: 15px;
+        }
+        
+        /* Styles for Extra Files and Scrim Sections remain the same */
+        .extra-files-grid {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .scrim-option {
+            background: #3a2228;
+            border: 2px solid var(--neon-red);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .scrim-option:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(255, 7, 58, 0.5);
+        }
+        
+        /* ... rest of the CSS styles (control-panel, buttons, summary, etc.) ... */
+
+        .control-panel {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid var(--neon-purple);
+            box-shadow: 0 0 25px rgba(191, 0, 255, 0.3);
+        }
+        
+        .control-panel h3 {
+            color: var(--text-yellow);
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Tajawal', sans-serif;
+            text-transform: uppercase;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--neon-orange), #ff6b35);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 140, 0, 0.6);
+            animation: shake 0.5s;
+        }
+        
+        .btn-success {
+            background: linear-gradient(45deg, var(--success-green), #2ecc71);
+            color: white;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.6);
+        }
+        
+        .btn-download {
+            background: linear-gradient(45deg, var(--neon-purple), #9b59b6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(191, 0, 255, 0.4);
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(191, 0, 255, 0.6);
+            animation: press 0.3s;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+            animation: none !important;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) translateY(-2px); }
+            20%, 60% { transform: translateX(-5px) translateY(-2px); }
+            40%, 80% { transform: translateX(5px) translateY(-2px); }
+        }
+
+        @keyframes press {
+            0% { transform: scale(1) translateY(-2px); }
+            50% { transform: scale(0.98) translateY(-1px); }
+            100% { transform: scale(1) translateY(-2px); }
+        }
+        
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .summary-section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.3);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .summary-section h3 {
+            color: var(--text-yellow);
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #555;
+            padding-bottom: 10px;
+        }
+        
+        .selected-features {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .selected-feature-item {
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid var(--neon-green);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 0.9em;
+        }
+        
+        .feature-name {
+            color: var(--neon-green);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .feature-power {
+            color: #ccc;
+            font-size: 0.8em;
+        }
+        
+        .weapons-section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid var(--neon-orange);
+            box-shadow: 0 0 25px rgba(255, 140, 0, 0.3);
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .weapons-section h3 {
+            color: var(--text-yellow);
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #555;
+            padding-bottom: 10px;
+        }
+        
+        .weapons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        
+        .weapon-btn {
+            background: #333;
+            border: 1px solid #555;
+            border-radius: 8px;
+            padding: 10px 15px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 0.95em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .weapon-btn:hover {
+            background: #444;
+            border-color: var(--neon-orange);
+            transform: scale(1.03);
+        }
+        
+        .weapon-btn.selected {
+            background: rgba(255, 140, 0, 0.2);
+            border-color: var(--neon-orange);
+            color: var(--neon-orange);
+            font-weight: bold;
+        }
+        
+        .code-output {
+            background: #0d0d0d;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: var(--neon-green);
+            text-shadow: 0 0 5px rgba(57, 255, 20, 0.3);
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 300px;
+            overflow-y: auto;
+            min-height: 100px;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .instructions {
+            background: #252525;
+            border: 2px solid var(--neon-red);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .instructions h4 {
+            color: var(--text-yellow);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .instructions ol {
+            padding-right: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            border-top: 1px solid #333;
+            margin-top: 30px;
+        }
+        
+        .footer span {
+            color: var(--neon-red);
+            font-weight: bold;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .right-panel {
+                order: -1;
+            }
+            
+            .summary-section {
+                max-height: 300px;
+            }
+            
+            .weapons-section {
+                max-height: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .full-features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+            
+            .weapons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .weapon-btn {
+                font-size: 0.9em;
+                padding: 10px;
+            }
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #333;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-blue);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-green);
+        }
+    </style>
+</head>
+<body>
+
+<div id="splash-screen">
+    <div class="splash-logo">STARK</div>
+    <div class="splash-message" id="welcome-message">أهلاً بك يا استارك! نبض الأكواد يبدأ الآن 🎶</div>
+</div>
+
+<audio id="background-music" loop preload="auto">
+    <source src="data:audio/mp3;base64, " type="audio/mpeg"> 
+    المتصفح لا يدعم تشغيل ملفات الصوت.
+</audio>
+
+<div class="main-container" style="opacity: 0; transition: opacity 0.5s;">
+    <div class="left-panel">
+        
+        <div class="header">
+            <h1>🎮 مركز استارك (STARK) لتوليد الإعدادات 🎮</h1>
+            <p>مولد أكواد الإعدادات المتقدم - **النسخة المدفوعة والفخمة**</p>
+            <p>اشترك في قناة التليجرام: **@X4_STARK_FILES**</p>
+        </div>
+        
+        <div class="scrim-section">
+            <h2>🥇 إعدادات السكريمات الاحترافية</h2>
+            <div class="features-grid">
+                <div class="scrim-option feature-card" data-feature="Scrim_Pro_Config">
+                    <div class="feature-title">🔥 تفعيل إعدادات سكريم احترافية</div>
+                    <div class="feature-description">يضيف إعدادات خاصة بثبات الإيم وأداء الجهاز في المباريات الرسمية.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features-section">
+            <h2>🌟 20 ميزة أساسية وقوية (STARK EXCLUSIVE)</h2>
+            <div class="full-features-grid" id="featuresGrid">
+                
+                <div class="feature-card" data-feature="AimBot_Ultimate">
+                    <div class="feature-title">🤖 **1. إيم بوت فائق (AimBot)**</div>
+                    <div class="feature-description">تصويب آلي وسحب مباشر للهدف في جميع الأوضاع.</div>
+                </div>
+                <div class="feature-card" data-feature="AimAssist_Pro">
+                    <div class="feature-title">🎯 **2. مساعد التصويب الذكي**</div>
+                    <div class="feature-description">دعم قوي للإيم اليدوي وزيادة في نسبة الهيدشوت.</div>
+                </div>
+                <div class="feature-card" data-feature="AimLock_Strong">
+                    <div class="feature-title">🔒 **3. تثبيت إيم (Aim Lock)**</div>
+                    <div class="feature-description">قفل الإيم على العدو بمجرد التصويب عليه.</div>
+                </div>
+                <div class="feature-card" data-feature="ExtremeDamage">
+                    <div class="feature-title">💥 **4. ضرر فائق وثبات**</div>
+                    <div class="feature-description">زيادة قوة الضرر + ثبات تلقائي 100%.</div>
+                </div>
+                <div class="feature-card" data-feature="WallPenetration">
+                    <div class="feature-title">👻 **5. ضرب خلف الجدار**</div>
+                    <div class="feature-description">إمكانية إصابة الأعداء عبر العوائق الخفيفة.</div>
+                </div>
+                <div class="feature-card" data-feature="BulletTrack_Smart">
+                    <div class="feature-title">⚡ **6. بولتراك متطور**</div>
+                    <div class="feature-description">تتبع ذكي للرصاص يضمن إصابة الهدف البعيد.</div>
+                </div>
+                
+                <div class="feature-card" data-feature="ZeroLatency">
+                    <div class="feature-title">📶 **7. صفر لاج وبنج محسن**</div>
+                    <div class="feature-description">تحسين استجابة الشبكة وإزالة التأخير تماماً.</div>
+                </div>
+                <div class="feature-card" data-feature="Ultra_Gyro">
+                    <div class="feature-title">📱 **8. جيروسكوب فائق الدقة**</div>
+                    <div class="feature-description">حساسية ودقة جيروسكوب عالية جداً للمناورات السريعة.</div>
+                </div>
+                <div class="feature-card" data-feature="FPS_Booster">
+                    <div class="feature-title">🚀 **9. مثبت فريمات (FPS Stabilizer)**</div>
+                    <div class="feature-description">تثبيت الفريمات على أعلى معدل ممكن لجهازك.</div>
+                </div>
+                <div class="feature-card" data-feature="HD_Graphics_Unlock">
+                    <div class="feature-title">🎨 **10. فتح جرافيك ألترا HD**</div>
+                    <div class="feature-description">تفعيل أعلى جودة رسوميات مع الحفاظ على الأداء.</div>
+                </div>
+                <div class="feature-card" data-feature="Less_Grass">
+                    <div class="feature-title">🌱 **11. تقليل العشب والكثافة**</div>
+                    <div class="feature-description">تقليل الكثافة النباتية لرؤية أوضح للأعداء.</div>
+                </div>
+                <div class="feature-card" data-feature="InstantLooting">
+                    <div class="feature-title">🛍️ **12. التقاط فوري**</div>
+                    <div class="feature-description">تسريع عملية جمع اللوت والموارد بشكل لحظي.</div>
+                </div>
+
+                <div class="feature-card" data-feature="Antiban_Vip">
+                    <div class="feature-title">💎 **13. حماية ضد الباند (VIP)**</div>
+                    <div class="feature-description">تشفير وحماية متقدمة ضد الكشف والتقارير.</div>
+                </div>
+                <div class="feature-card" data-feature="SpectatorBlock">
+                    <div class="feature-title">🚫 **14. منع المشاهدين**</div>
+                    <div class="feature-description">إخفاء وجودك عن اللاعبين الذين يشاهدونك.</div>
+                </div>
+                <div class="feature-card" data-feature="Vehicle_Stability">
+                    <div class="feature-title">🚗 **15. ثبات المركبات**</div>
+                    <div class="feature-description">منع انزلاق المركبات وزيادة التحكم بها.</div>
+                </div>
+                <div class="feature-card" data-feature="FastHealing">
+                    <div class="feature-title">💊 **16. علاج سريع جداً**</div>
+                    <div class="feature-description">تسريع استخدام الإسعافات والمشروبات الطاقية.</div>
+                </div>
+                <div class="feature-card" data-feature="NoFallDamage">
+                    <div class="feature-title">⬇️ **17. إلغاء ضرر السقوط**</div>
+                    <div class="feature-description">لا ضرر عند السقوط من المرتفعات (آمن ومخفي).</div>
+                </div>
+                 <div class="feature-card" data-feature="LongJump">
+                    <div class="feature-title">⬆️ **18. قفز عالي خفيف**</div>
+                    <div class="feature-description">زيادة بسيطة في ارتفاع القفز لمساعدة تسلق العوائق.</div>
+                </div>
+                <div class="feature-card" data-feature="MagicBullet_Pro">
+                    <div class="feature-title">🔮 **19. رصاصة سحرية (Magic Bullet)**</div>
+                    <div class="feature-description">توسيع مجال إصابة الرصاص حول الهدف.</div>
+                </div>
+                <div class="feature-card" data-feature="VipServer">
+                    <div class="feature-title">👑 **20. ربط بخوادم VIP**</div>
+                    <div class="feature-description">ضمان أفضل اتصال وتخصيص في السيرفرات.</div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="extra-files-section">
+            <h2>💾 ملفات الإعدادات الإضافية (اختياري)</h2>
+            <div class="extra-files-grid" id="extraFilesGrid">
+                <div class="extra-file-card" data-file="120FPS_File" onclick="downloadExtraFile('120FPS_File')">
+                    🚀 ملف 120 فريم ثابت
+                </div>
+                <div class="extra-file-card" data-file="AimLock_Dedicated" onclick="downloadExtraFile('AimLock_Dedicated')">
+                    🎯 ملف إيم لوك منفصل
+                </div>
+                <div class="extra-file-card" data-file="DamageBoost_Dedicated" onclick="downloadExtraFile('DamageBoost_Dedicated')">
+                    💥 ملف ضرر فائق منفصل
+                </div>
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <h3>🎛️ لوحة التحكم</h3>
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="generateBtn" onclick="generateCombinedCode()">
+                    🔥 توليد الكود المجمع (STARK.ini)
+                </button>
+                <button class="btn btn-success" id="copyBtn" onclick="copyToClipboard()" disabled>
+                    📋 نسخ الكود
+                </button>
+                <button class="btn btn-download" id="downloadBtn" onclick="downloadConfigFile()" disabled>
+                    💾 تنزيل ملف الإعدادات
+                </button>
+            </div>
+        </div>
+
+        <div class="code-output" id="codeOutput">
+            اختر الميزات المطلوبة واضغط على "توليد الكود المجمع" لإنشاء ملف الإعدادات...
+        </div>
+
+        <div class="instructions">
+            <h4>⚠️ تعليمات الاستخدام المهمة:</h4>
+            <ol>
+                <li>اختر الميزات الأساسية والأسلحة لهيدشوت.</li>
+                <li>اضغط على "**توليد الكود المجمع**" ثم على "**تنزيل ملف الإعدادات**".</li>
+                <li>**اسم الملف:** سيتم تنزيله باسم **`STARK.ini`**.</li>
+                <li>**المسار المطلوب:** بعد التنزيل، انقل الملف يدوياً إلى المسار المطلوب: **`/storage/emulated/0/Download/`** ومنه إلى مجلد إعدادات اللعبة!</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="right-panel">
+        
+        <div class="summary-section">
+            <h3>📊 ملخص الميزات المختارة</h3>
+            <div class="selected-features" id="selectedFeatures">
+                <div style="text-align: center; color: #888; padding: 20px;">
+                    لم يتم اختيار أي ميزات بعد...
+                </div>
+            </div>
+        </div>
+
+        <div class="weapons-section">
+            <h3>🔫 هيدشوت للأسلحة (يُضاف للملف المجمع)</h3>
+            <div class="weapons-grid" id="weaponsGrid">
+                <div class="weapon-btn" data-weapon="M416">M416</div>
+                <div class="weapon-btn" data-weapon="AKM">AKM</div>
+                <div class="weapon-btn" data-weapon="SCARL">SCAR-L</div>
+                <div class="weapon-btn" data-weapon="GROZA">Groza</div>
+                <div class="weapon-btn" data-weapon="AUG">AUG</div>
+                <div class="weapon-btn" data-weapon="M762">Beryl M762</div>
+                <div class="weapon-btn" data-weapon="UMP45">UMP45</div>
+                <div class="weapon-btn" data-weapon="Vector">Vector</div>
+                <div class="weapon-btn" data-weapon="Uzi">Uzi</div>
+                <div class="weapon-btn" data-weapon="KAR98K">Kar98K</div>
+                <div class="weapon-btn" data-weapon="M24">M24</div>
+                <div class="weapon-btn" data-weapon="AWM">AWM</div>
+                <div class="weapon-btn" data-weapon="Mini14">Mini14</div>
+                <div class="weapon-btn" data-weapon="SKS">SKS</div>
+                <div class="weapon-btn" data-weapon="DP28">DP-28</div>
+                <div class="weapon-btn" data-weapon="M249">M249</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    جميع الحقوق محفوظة © <span id="year">2024</span> لـ **@ST_R_4** (<span style="color: var(--neon-blue);">STARK</span>)
+</div>
+
+<script>
+    // Global variables
+    let selectedFeatures = new Set();
+    let selectedWeapons = new Set();
+    let generatedCode = '';
+    let featurePowers = {};
+    const DOWNLOAD_FILENAME = 'STARK.ini';
+    const TARGET_PATH = '/storage/emulated/0/Download/';
+
+    // --- Utility functions ---
+    function getRandomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function getRandomFloat(min, max) {
+        return (Math.random() * (max - min) + min).toFixed(7);
+    }
+
+    // --- Feature and Weapon Selection Handling ---
+    document.getElementById('featuresGrid').addEventListener('click', handleFeatureSelection);
+    document.querySelector('.scrim-section .features-grid').addEventListener('click', handleFeatureSelection);
+
+    function handleFeatureSelection(e) {
+        const featureCard = e.target.closest('.feature-card');
+        if (!featureCard) return;
+        const feature = featureCard.dataset.feature;
+        if (selectedFeatures.has(feature)) {
+            selectedFeatures.delete(feature);
+            featureCard.classList.remove('selected');
+            delete featurePowers[feature];
+        } else {
+            selectedFeatures.add(feature);
+            featureCard.classList.add('selected');
+            generateFeaturePower(feature);
+        }
+        updateSelectedFeaturesSummary();
+        resetButtons();
+    }
+
+    document.getElementById('weaponsGrid').addEventListener('click', function(e) {
+        const weaponBtn = e.target.closest('.weapon-btn');
+        if (!weaponBtn) return;
+        const weapon = weaponBtn.dataset.weapon;
+        if (selectedWeapons.has(weapon)) {
+            selectedWeapons.delete(weapon);
+            weaponBtn.classList.remove('selected');
+        } else {
+            selectedWeapons.add(weapon);
+            weaponBtn.classList.add('selected');
+        }
+        updateSelectedFeaturesSummary();
+        resetButtons();
+    });
+
+    function generateFeaturePower(feature) {
+        const powerRanges = {
+            'AimBot_Ultimate': { min: 90000000, max: 99999999, type: 'strength' },
+            'AimAssist_Pro': { min: 900000, max: 999999, type: 'accuracy' },
+            'AimLock_Strong': { min: 99999990, max: 99999999, type: 'lock_power' },
+            'ExtremeDamage': { min: 9000000, max: 9999999, type: 'damage' },
+            'WallPenetration': { min: 1.5, max: 2.5, type: 'multiplier' },
+            'BulletTrack_Smart': { min: 1000, max: 5000, type: 'range' },
+            'ZeroLatency': { min: 0.0000001, max: 0.0000005, type: 'ping' },
+            'HeadshotFocus': { min: 1.0, max: 5.0, type: 'focus_factor' },
+            'Antiban_Vip': { min: 99000000, max: 99999999, type: 'security' },
+            'Ultra_Gyro': { min: 9000000, max: 9999999, type: 'sensitivity' },
+            'Scrim_Pro_Config': { min: 1.0, max: 5.0, type: 'stability' },
+            'FPS_Booster': { min: 9000, max: 9999, type: 'fps_code' },
+            'HD_Graphics_Unlock': { min: 1.5, max: 2.0, type: 'scale' },
+            'Less_Grass': { min: 900000, max: 999999, type: 'draw_dist' },
+            'InstantLooting': { min: 90000000, max: 99999999, type: 'speed_code' },
+            'SpectatorBlock': { min: 999999, max: 9999999, type: 'code' },
+            'Vehicle_Stability': { min: 0.0000001, max: 0.0000009, type: 'stabilizer' },
+            'FastHealing': { min: 900000, max: 999999, type: 'heal_speed' },
+            'NoFallDamage': { min: 90000000, max: 99999999, type: 'safety_code' },
+            'LongJump': { min: 1.5, max: 2.0, type: 'jump_height' },
+            'MagicBullet_Pro': { min: 1.5, max: 3.0, type: 'bullet_radius' },
+            'VipServer': { min: 90000000, max: 99999999, type: 'server_id' }
+        };
+        
+        const range = powerRanges[feature];
+        if (range) {
+            if (range.type === 'ping' || range.type === 'multiplier' || range.type === 'focus_factor' || range.type === 'stability' || range.type === 'stabilizer' || range.type === 'jump_height' || range.type === 'bullet_radius' || range.type === 'scale') {
+                featurePowers[feature] = { value: parseFloat(getRandomFloat(range.min, range.max)).toExponential(7), type: range.type };
+            } else if (range.type === 'security' || range.type === 'damage' || range.type === 'sensitivity' || range.type === 'strength' || range.type === 'lock_power' || range.type === 'accuracy' || range.type === 'fps_code' || range.type === 'draw_dist' || range.type === 'speed_code' || range.type === 'code' || range.type === 'heal_speed' || range.type === 'safety_code' || range.type === 'server_id') {
+                featurePowers[feature] = { value: getRandomInt(range.min, range.max), type: range.type };
+            } else {
+                featurePowers[feature] = { value: getRandomInt(range.min, range.max), type: range.type };
+            }
+        }
+    }
+
+    function updateSelectedFeaturesSummary() {
+        const summaryContainer = document.getElementById('selectedFeatures');
+        if (selectedFeatures.size === 0 && selectedWeapons.size === 0) {
+            summaryContainer.innerHTML = `
+                <div style="text-align: center; color: #888; padding: 20px;">
+                    لم يتم اختيار أي ميزات بعد...
+                </div>
+            `;
+            return;
+        }
+
+        let html = '';
+        const featureNames = {
+            'AimBot_Ultimate': '🤖 1. إيم بوت فائق',
+            'AimAssist_Pro': '🎯 2. مساعد التصويب الذكي',
+            'AimLock_Strong': '🔒 3. تثبيت إيم',
+            'ExtremeDamage': '💥 4. ضرر فائق وثبات',
+            'WallPenetration': '👻 5. ضرب خلف الجدار',
+            'BulletTrack_Smart': '⚡ 6. بولتراك متطور',
+            'ZeroLatency': '📶 7. صفر لاج وبنج محسن',
+            'Ultra_Gyro': '📱 8. جيروسكوب فائق الدقة',
+            'FPS_Booster': '🚀 9. مثبت فريمات',
+            'HD_Graphics_Unlock': '🎨 10. فتح جرافيك ألترا HD',
+            'Less_Grass': '🌱 11. تقليل العشب',
+            'InstantLooting': '🛍️ 12. التقاط فوري',
+            'Antiban_Vip': '💎 13. حماية ضد الباند (VIP)',
+            'SpectatorBlock': '🚫 14. منع المشاهدين',
+            'Vehicle_Stability': '🚗 15. ثبات المركبات',
+            'FastHealing': '💊 16. علاج سريع جداً',
+            'NoFallDamage': '⬇️ 17. إلغاء ضرر السقوط',
+            'LongJump': '⬆️ 18. قفز عالي خفيف',
+            'MagicBullet_Pro': '🔮 19. رصاصة سحرية',
+            'VipServer': '👑 20. ربط بخوادم VIP',
+            'Scrim_Pro_Config': '🥇 إعدادات سكريم احترافية'
+        };
+
+        // Display selected features
+        selectedFeatures.forEach(feature => {
+            const power = featurePowers[feature];
+            let powerText = 'جاري الحساب...';
+            if (power) {
+                if (feature === 'ZeroLatency' || feature === 'Vehicle_Stability') {
+                    powerText = `معدل استجابة/ثبات: ${power.value}`;
+                } else if (feature === 'Antiban_Vip' || feature === 'AimBot_Ultimate' || feature === 'AimLock_Strong' || feature === 'VipServer') {
+                    powerText = `مستوى القوة/الكود: ${power.value}`;
+                } else if (feature === 'Scrim_Pro_Config' || feature === 'LongJump' || feature === 'MagicBullet_Pro' || feature === 'HD_Graphics_Unlock') {
+                    powerText = `عامل القوة/الثبات: ${power.value.substring(0, 9)}`;
+                } else {
+                    powerText = `القوة/القيمة: ${power.value}`;
+                }
+            }
+
+            html += `
+                <div class="selected-feature-item">
+                    <div class="feature-name">${featureNames[feature]}</div>
+                    <div class="feature-power">${powerText}</div>
+                </div>
+            `;
+        });
+
+        // Display selected weapons
+        if (selectedWeapons.size > 0) {
+            html += `
+                <div class="selected-feature-item" style="border-color: var(--neon-orange); background: rgba(255, 140, 0, 0.1);">
+                    <div class="feature-name" style="color: var(--neon-orange);">🔫 أسلحة الهيدشوت المختارة</div>
+                    <div class="feature-power">العدد: ${selectedWeapons.size} سلاح</div>
+                    <div class="feature-power" style="margin-top: 5px; color: #f9d793;">
+                        ${Array.from(selectedWeapons).join(' | ')}
+                    </div>
+                </div>
+            `;
+        }
+        summaryContainer.innerHTML = html;
+    }
+
+    function resetButtons() {
+        document.getElementById('copyBtn').disabled = true;
+        document.getElementById('downloadBtn').disabled = true;
+        document.getElementById('codeOutput').textContent = 'اختر الميزات المطلوبة واضغط على "توليد الكود المجمع" لإنشاء ملف الإعدادات...';
+        generatedCode = '';
+    }
+
+    // --- Code Generation ---
+    function generateCombinedCode() {
+        if (selectedFeatures.size === 0 && selectedWeapons.size === 0) {
+            alert('يرجى اختيار ميزة واحدة على الأقل أو سلاح واحد على الأقل!');
+            return;
+        }
+
+        let code = `
+; ملف إعدادات روجر - ${DOWNLOAD_FILENAME} - تم إنشاؤه في ${new Date().toLocaleString('ar-SA')}
+; النسخة المدفوعة والفخمة - جميع الحقوق محفوظة لـ @ST_R_4 (SATRK)
+;================================================================================
+
+\n`;
+
+        // Antiban Header (Always included for safety)
+        code += `[STARK_Antiban_VIP]\n`;
+        code += `+CVars=EnableEncryption=True\n`;
+        code += `+CVars=EncryptionKey=${getRandomInt(999999999, 9999999999)}\n`;
+        code += `+CVars=SecurityLevel=${featurePowers['Antiban_Vip'] ? featurePowers['Antiban_Vip'].value : getRandomInt(99000000, 99999999)}\n`;
+        code += `+CVars=InjectMode=Secure_Shadow\n\n`;
+
+        // Generate code for selected features
+        selectedFeatures.forEach(feature => {
+            code += generateFeatureCode(feature);
+            code += '\n';
+        });
+
+        // Generate code for selected weapons
+        if (selectedWeapons.size > 0) {
+            code += `[WeaponHeadshots_STARK]\n`;
+            selectedWeapons.forEach(weapon => {
+                code += `+CVars=${weapon}_AutoHeadshot=True\n`;
+                code += `+CVars=${weapon}_AccuracyBoost=${getRandomInt(900000, 999999)}\n`;
+                code += `+CVars=${weapon}_DamageMultiplier=${getRandomFloat(2.0, 3.0)}\n`;
+            });
+            code += '\n';
+        }
+
+        code += `\n;================================================================================
+; انتهى ملف إعدادات STARK
+; للدعم التقني: @ST_R_4 | قناة التليجرام: https://t.me/X4_STARK_FILES
+;================================================================================\n`;
+        
+        generatedCode = code.trim();
+        document.getElementById('codeOutput').textContent = generatedCode;
+        document.getElementById('copyBtn').disabled = false;
+        document.getElementById('downloadBtn').disabled = false;
+    }
+
+    function generateFeatureCode(feature) {
+        let code = `[STARK_${feature}]\n`;
+        const power = featurePowers[feature];
+        switch (feature) {
+            // Aim & Damage
+            case 'AimBot_Ultimate':
+                code += `+CVars=Aimbot.Enabled=True\n`;
+                code += `+CVars=Aimbot.Strength=${power.value}\n`;
+                code += `+CVars=Aimbot.Targeting=Head_Body\n`;
+                break;
+            case 'AimAssist_Pro':
+                code += `+CVars=AimAssist.Enabled=True\n`;
+                code += `+CVars=AimAssist.Strength=${power.value}\n`;
+                code += `+CVars=AimAssist.Range=Max\n`;
+                break;
+            case 'AimLock_Strong':
+                code += `+CVars=AimLock.Enabled=True\n`;
+                code += `+CVars=AimLock.Power=${power.value}\n`;
+                code += `+CVars=AimLock.Duration=Infinite\n`;
+                break;
+            case 'ExtremeDamage':
+                code += `+CVars=Damage_Multiplier=${getRandomFloat(1.8, 3.0)}\n`;
+                code += `+CVars=NoRecoil=1\n`;
+                code += `+CVars=InstantHitReg=True\n`;
+                break;
+            case 'WallPenetration':
+                code += `+CVars=WallPenetrationEnabled=True\n`;
+                code += `+CVars=WallPenetrationDamageMultiplier=${getRandomFloat(0.5, 0.9)}\n`;
+                code += `+CVars=WallPenetrationRange=${getRandomInt(100, 500)}\n`;
+                break;
+            case 'BulletTrack_Smart':
+                code += `+CVars=BulletTrackEnabled=True\n`;
+                code += `+CVars=BulletTrackRange=${getRandomInt(1000, 5000)}\n`;
+                code += `+CVars=BulletTrackPrediction=True\n`;
+                break;
+            case 'MagicBullet_Pro':
+                code += `+CVars=MagicBullet.Enabled=True\n`;
+                code += `+CVars=MagicBullet.Radius=${power.value}\n`;
+                code += `+CVars=BulletHitCorrection=True\n`;
+                break;
+            case 'HeadshotFocus':
+                code += `+CVars=HeadshotFocusEnabled=True\n`;
+                code += `+CVars=HeadshotFocusFactor=${featurePowers['HeadshotFocus'].value}\n`;
+                code += `+CVars=TargetPriority=Head\n`;
+                break;
+
+            // Performance & Graphics
+            case 'ZeroLatency':
+                code += `+CVars=Net.LagCompensation=True\n`;
+                code += `+CVars=Net.SmoothClientPosition=True\n`;
+                code += `+CVars=Net.PingReduction=${power.value}\n`;
+                break;
+            case 'Ultra_Gyro':
+                code += `+CVars=GyroSensitivityMax=${power.value}\n`;
+                code += `+CVars=GyroResponseTime=${getRandomFloat(1.0E-9, 9.9E-9)}E-9\n`;
+                break;
+            case 'FPS_Booster':
+                code += `+CVars=PUBG.MaxFrameRate=${getRandomInt(90, 120)}\n`;
+                code += `+CVars=PUBG.FPSBoosterCode=${power.value}\n`;
+                break;
+            case 'HD_Graphics_Unlock':
+                code += `+CVars=r.Mobile.ContentScaleFactor=${power.value}\n`;
+                code += `+CVars=r.MobileMSAA=4\n`;
+                code += `+CVars=r.AllowHighQuality=True\n`;
+                break;
+            case 'Less_Grass':
+                code += `+CVars=r.DistanceDrawScale=${power.value}\n`;
+                code += `+CVars=r.MinGrassDensity=0.0\n`;
+                break;
+            case 'InstantLooting':
+                code += `+CVars=Looting.SpeedCode=${power.value}\n`;
+                code += `+CVars=Looting.InstantPickup=True\n`;
+                break;
+            case 'Scrim_Pro_Config':
+                code += `+CVars=PUBG.MaxFrameRate=90\n`;
+                code += `+CVars=PUBG.StabilityBoost=True\n`;
+                code += `+CVars=PUBG.PerformanceMode=True\n`;
+                code += `+CVars=PUBG.RecoilReduction=${getRandomFloat(0.5, 0.9)}\n`;
+                break;
+
+            // Safety & Utility
+            case 'Antiban_Vip':
+                code += `+CVars=AntiCheatBypassVip=True\n`;
+                code += `+CVars=MemoryProtectionLevel=Max\n`;
+                break;
+            case 'SpectatorBlock':
+                code += `+CVars=SpectatorBlockCode=${power.value}\n`;
+                code += `+CVars=HideFromSpectators=True\n`;
+                break;
+            case 'Vehicle_Stability':
+                code += `+CVars=Vehicle.PhysicsStabilizer=${power.value}\n`;
+                code += `+CVars=Vehicle.NoSkid=True\n`;
+                break;
+            case 'FastHealing':
+                code += `+CVars=Healing.SpeedCode=${power.value}\n`;
+                code += `+CVars=Healing.InstantUse=True\n`;
+                break;
+            case 'NoFallDamage':
+                code += `+CVars=FallDamage.BypassCode=${power.value}\n`;
+                code += `+CVars=FallDamage.Multiplier=0.0\n`;
+                break;
+            case 'LongJump':
+                code += `+CVars=Player.JumpHeightFactor=${power.value}\n`;
+                code += `+CVars=Player.JumpOptimization=True\n`;
+                break;
+            case 'VipServer':
+                code += `+CVars=Net.ServerVipID=${power.value}\n`;
+                code += `+CVars=Net.PrioritizeVipServer=True\n`;
+                break;
+        }
+        return code;
+    }
+
+    // --- Extra File Download Function (Same as before) ---
+    function downloadExtraFile(fileType) {
+        let code = '';
+        let fileName = '';
+        let alertMessage = '';
+
+        switch (fileType) {
+            case '120FPS_File':
+                fileName = 'UserCustom.ini';
+                alertMessage = `تم تنزيل ملف **${fileName}** بنجاح! هذا الملف خاص بالجرافيك.\n\n⚠️ **المسار المطلوب:** ${TARGET_PATH}... ثم إلى مجلد: \n/Android/data/com.tencent.ig/files/UE4Game/ShadowTrackerExtra/ShadowTrackerExtra/Saved/Config/Android/`;
+                code = `
+[SystemSettings]
++CVars=r.MaxFPS=120
++CVars=r.PUBG.UserSpecifiedFrameRateLimit=120
++CVars=r.Mobile.ContentScaleFactor=1.5
++CVars=r.MobileMSAA=4
++CVars=r.Shadow.MaxCSMResolution=4096
+; STARK 120 FPS CONFIG
+                `;
+                break;
+            case 'AimLock_Dedicated':
+                fileName = 'AimLock_STARK.ini';
+                alertMessage = `تم تنزيل ملف **${fileName}** بنجاح! هذا ملف إيم لوك منفصل.\n\n⚠️ **المسار المطلوب:** ${TARGET_PATH}... ثم ضعه في مجلد اللعبة المناسب.`;
+                code = `
+[STARK_AIMLOCK_ONLY]
++CVars=AimbotEnabled=True
++CVars=AimbotFOV=5000
++CVars=AimbotSmoothness=0.01
++CVars=AimLockStrength=9999999
++CVars=AimbotTargetPriority=Head
+                `;
+                break;
+            case 'DamageBoost_Dedicated':
+                fileName = 'Damage_STARK.ini';
+                alertMessage = `تم تنزيل ملف **${fileName}** بنجاح! هذا ملف ضرر فائق منفصل.\n\n⚠️ **المسار المطلوب:** ${TARGET_PATH}... ثم ضعه في مجلد اللعبة المناسب.`;
+                code = `
+[STARK_DAMAGE_ONLY]
++CVars=Damage_Multiplier=5.0
++CVars=MaxDamageOutput=99999999
++CVars=BulletVelocityBoost=999999
++CVars=BypassArmorReduction=True
+                `;
+                break;
+        }
+
+        const blob = new Blob([code.trim()], { type: 'text/plain;charset=utf-8' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        
+        alert(alertMessage);
+    }
+
+    // --- Action Functions (Same as before) ---
+    function copyToClipboard() {
+        if (!generatedCode) {
+            alert('لا يوجد كود للنسخ!');
+            return;
+        }
+        navigator.clipboard.writeText(generatedCode).then(() => {
+            alert('تم نسخ الكود بنجاح! 🎉\n\nتذكر نقل الملف يدوياً إلى مسار اللعبة.');
+        }, () => {
+            const textArea = document.createElement('textarea');
+            textArea.value = generatedCode;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            alert('تم نسخ الكود بنجاح! 🎉');
+        });
+    }
+
+    function downloadConfigFile() {
+        if (!generatedCode) {
+            alert('لا يوجد كود للتنزيل!');
+            return;
+        }
+        
+        const blob = new Blob([generatedCode], { type: 'text/plain;charset=utf-8' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = DOWNLOAD_FILENAME;
+        
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        
+        alert(`تم بدء تنزيل ملف الإعدادات بنجاح! 📁\n\nاسم الملف: **${DOWNLOAD_FILENAME}**\n\n⚠️ **المهم:** انقل الملف يدوياً إلى المسار المطلوب:\n${TARGET_PATH}`);
+    }
+
+    // --- Initialization (Same as before) ---
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('year').textContent = new Date().getFullYear();
+        updateSelectedFeaturesSummary();
+        
+        const splashScreen = document.getElementById('splash-screen');
+        const mainContent = document.querySelector('.main-container');
+        const music = document.getElementById('background-music');
+
+        // Play music after splash screen is hidden
+        function startMusic() {
+            if (music.currentSrc && music.currentSrc.length > 0) {
+                 music.play().catch(error => {
+                    console.log("ملاحظة: تحتاج إلى تفاعل المستخدم لتشغيل الموسيقى تلقائياً.");
+                });
+            }
+        }
+
+        // Splash Screen Logic
+        setTimeout(() => {
+            splashScreen.style.opacity = 0;
+            setTimeout(() => {
+                splashScreen.style.display = 'none';
+                mainContent.style.opacity = 1;
+                startMusic(); // Try to start music after splash
+            }, 500); 
+        }, 2000); 
+    });
+</script>
+
+</body>
+</html>
